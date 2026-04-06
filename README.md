@@ -256,13 +256,3 @@ Frontend should update and display rows in the packet table.
   - channel exists
   - `/api/packets` returns rows
 
----
-
-## Docs
-
-- `docs/part-1-ibc-docker.md`
-- `docs/part-2-rust-backend.md`
-- `docs/part-3-react-frontend.md`
-- `docs/part-4-production-best-practices.md`
-- `docs/production-best-practices-reference.md`
-
