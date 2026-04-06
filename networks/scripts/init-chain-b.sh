@@ -12,28 +12,32 @@ fi
 # Stale/broken partial state: clean and rebuild
 if [ -d "/root/.wasmd/config" ] || [ -d "/root/.wasmd/data" ]; then
   echo "Invalid/incomplete genesis, reinitializing..."
-  rm -rf /root/.wasmd/config /root/.wasmd/data
+  # Also wipe keyring-test so re-init does not fail on duplicate key names.
+  rm -rf /root/.wasmd/config /root/.wasmd/data /root/.wasmd/keyring-test
 fi
 
-# ... continue with wasmd init, keys add, add-genesis-account, gentx, collect-gentxs
 echo "Initializing Chain B..."
 
 # 2. Initialize
 wasmd init chain-b-node --chain-id chain-b
 
-# 3. Add keys (non-interactive local dev keys)
-wasmd keys add validator --keyring-backend test >/dev/null 2>&1
-wasmd keys add user-b --keyring-backend test >/dev/null 2>&1
+# 3. Add keys if missing (idempotent across restarts)
+if ! wasmd keys show validator -a --keyring-backend test >/dev/null 2>&1; then
+  wasmd keys add validator --keyring-backend test >/dev/null
+fi
+if ! wasmd keys show user-b -a --keyring-backend test >/dev/null 2>&1; then
+  wasmd keys add user-b --keyring-backend test >/dev/null
+fi
 
 # 5. Add Genesis Accounts
 VAL_ADDR=$(wasmd keys show validator -a --keyring-backend test)
 USER_ADDR=$(wasmd keys show user-b -a --keyring-backend test)
 
-wasmd add-genesis-account $VAL_ADDR 100000000000ucosm,100000000000stake
-wasmd add-genesis-account $USER_ADDR 100000000000ucosm,100000000000stake
+wasmd genesis add-genesis-account $VAL_ADDR 100000000000ucosm,100000000000stake
+wasmd genesis add-genesis-account $USER_ADDR 100000000000ucosm,100000000000stake
 
 # 6. Generate Gentx
-wasmd gentx validator 100000000stake --chain-id chain-b --keyring-backend test
+wasmd genesis gentx validator 100000000ucosm --chain-id chain-b --keyring-backend test
 
 # 7. Collect Gentxs (Crucial to avoid "empty validator set" error, (moves the gentx into genesis.json))
 wasmd genesis collect-gentxs

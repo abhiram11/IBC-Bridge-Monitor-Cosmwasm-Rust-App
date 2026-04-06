@@ -37,7 +37,7 @@ services:
       - chain-a
       - chain-b
     volumes:
-      - ./networks/relayer:/root/.hermes
+      - ./networks/relayer:/home/hermes/.hermes
     # The relayer will just sleep initially until we manually create the IBC channel
     entrypoint: [ "/bin/sh", "-c" ]
     command: [ "sleep infinity" ]

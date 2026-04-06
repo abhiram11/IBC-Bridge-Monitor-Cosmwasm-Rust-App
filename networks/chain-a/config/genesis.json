@@ -1,5 +1,5 @@
 {
-  "genesis_time": "2026-04-06T08:48:01.69721297Z",
+  "genesis_time": "2026-04-06T11:47:50.085797759Z",
   "chain_id": "chain-a",
   "initial_height": "1",
   "consensus_params": {
@@ -32,7 +32,15 @@
         "sig_verify_cost_ed25519": "590",
         "sig_verify_cost_secp256k1": "1000"
       },
-      "accounts": []
+      "accounts": [
+        {
+          "@type": "/cosmos.auth.v1beta1.BaseAccount",
+          "address": "wasm1qtw3rep35rl0u4gm2r6pf8n4k4wa7pc5zl744a",
+          "pub_key": null,
+          "account_number": "0",
+          "sequence": "0"
+        }
+      ]
     },
     "authz": {
       "authorization": []
@@ -42,8 +50,31 @@
         "send_enabled": [],
         "default_send_enabled": true
       },
-      "balances": [],
-      "supply": [],
+      "balances": [
+        {
+          "address": "wasm1qtw3rep35rl0u4gm2r6pf8n4k4wa7pc5zl744a",
+          "coins": [
+            {
+              "denom": "stake",
+              "amount": "100000000000"
+            },
+            {
+              "denom": "ucosm",
+              "amount": "100000000000"
+            }
+          ]
+        }
+      ],
+      "supply": [
+        {
+          "denom": "stake",
+          "amount": "100000000000"
+        },
+        {
+          "denom": "ucosm",
+          "amount": "100000000000"
+        }
+      ],
       "denom_metadata": [],
       "send_enabled": []
     },
@@ -91,7 +122,70 @@
       "forward_relayers": []
     },
     "genutil": {
-      "gen_txs": []
+      "gen_txs": [
+        {
+          "body": {
+            "messages": [
+              {
+                "@type": "/cosmos.staking.v1beta1.MsgCreateValidator",
+                "description": {
+                  "moniker": "chain-a-node",
+                  "identity": "",
+                  "website": "",
+                  "security_contact": "",
+                  "details": ""
+                },
+                "commission": {
+                  "rate": "0.100000000000000000",
+                  "max_rate": "0.200000000000000000",
+                  "max_change_rate": "0.010000000000000000"
+                },
+                "min_self_delegation": "1",
+                "delegator_address": "wasm1qtw3rep35rl0u4gm2r6pf8n4k4wa7pc5zl744a",
+                "validator_address": "wasmvaloper1qtw3rep35rl0u4gm2r6pf8n4k4wa7pc5hrtfm8",
+                "pubkey": {
+                  "@type": "/cosmos.crypto.ed25519.PubKey",
+                  "key": "cwdIlgM+4MOMmC9yQmX4hLPNvDj2qmNI/z8Sy1xIe74="
+                },
+                "value": {
+                  "denom": "ucosm",
+                  "amount": "100000000"
+                }
+              }
+            ],
+            "memo": "c05865c28e334f84b370cace334743fdd23b1740@172.20.0.3:26656",
+            "timeout_height": "0",
+            "extension_options": [],
+            "non_critical_extension_options": []
+          },
+          "auth_info": {
+            "signer_infos": [
+              {
+                "public_key": {
+                  "@type": "/cosmos.crypto.secp256k1.PubKey",
+                  "key": "AwtnMRlOogBuztJJKYbG9RKEsxtMlgvIs/NQMs6Lugry"
+                },
+                "mode_info": {
+                  "single": {
+                    "mode": "SIGN_MODE_DIRECT"
+                  }
+                },
+                "sequence": "0"
+              }
+            ],
+            "fee": {
+              "amount": [],
+              "gas_limit": "200000",
+              "payer": "",
+              "granter": ""
+            },
+            "tip": null
+          },
+          "signatures": [
+            "uMwPle1RxQn8qhFdalDHd+eIEIQnKcUcdaxHJK9xuShmiTejD3Uu0JNiQCR/vb0Xw81RXf9thV+EvpC57Lh8Xg=="
+          ]
+        }
+      ]
     },
     "gov": {
       "starting_proposal_id": "1",
@@ -220,7 +314,7 @@
         "max_validators": 100,
         "max_entries": 7,
         "historical_entries": 10000,
-        "bond_denom": "stake",
+        "bond_denom": "ucosm",
         "min_commission_rate": "0.000000000000000000"
       },
       "last_total_power": "0",

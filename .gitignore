@@ -11,6 +11,7 @@
 
 # Logs
 *.log
+*.mov
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -37,6 +38,12 @@ networks/chain-a/config/client.toml
 networks/chain-b/config/node_key.json
 networks/chain-b/config/priv_validator_key.json
 networks/chain-b/config/client.toml
+networks/relayer/relayer-mnemonic.txt
+networks/relayer/keys/
+networks/chain-a/config/gentx/
+networks/chain-b/config/gentx/
+networks/chain-a/config/addrbook.json
+networks/chain-b/config/addrbook.json
 
 # Project content to keep local only
 docs/

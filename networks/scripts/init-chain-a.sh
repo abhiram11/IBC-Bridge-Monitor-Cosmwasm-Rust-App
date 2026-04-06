@@ -12,24 +12,26 @@ fi
 # Stale/broken partial state: clean and rebuild
 if [ -d "/root/.wasmd/config" ] || [ -d "/root/.wasmd/data" ]; then
   echo "Invalid/incomplete genesis, reinitializing..."
-  rm -rf /root/.wasmd/config /root/.wasmd/data
+  # Also wipe keyring-test so re-init does not fail on duplicate key names.
+  rm -rf /root/.wasmd/config /root/.wasmd/data /root/.wasmd/keyring-test
 fi
 
-# ... continue with wasmd init, keys add, add-genesis-account, gentx, collect-gentxs
-
 # 2. Initialize (Use the same chain-id as the gentx)
+echo "Initializing Chain A..."
 wasmd init chain-a-node --chain-id chain-a
 
-# 3. Add key (non-interactive local dev key)
-wasmd keys add validator --keyring-backend test >/dev/null 2>&1
+# 3. Add key if missing (idempotent across restarts)
+if ! wasmd keys show validator -a --keyring-backend test >/dev/null 2>&1; then
+  wasmd keys add validator --keyring-backend test >/dev/null
+fi
 
-# 4. Add Genesis Accounts (Ensure enough 'stake' for the gentx)
+# 4. Add Genesis Account (Ensure enough 'ucosm' for the gentx)
 VAL_ADDR=$(wasmd keys show validator -a --keyring-backend test)
-wasmd add-genesis-account $VAL_ADDR 100000000000ucosm,100000000000stake
+wasmd genesis add-genesis-account $VAL_ADDR 100000000000ucosm,100000000000stake
 
 # 5. Generate Gentx
-# IMPORTANT: The amount here MUST be 'stake' unless you changed the bond_denom in genesis.json
-wasmd gentx validator 100000000stake --chain-id chain-a --keyring-backend test
+# IMPORTANT: Must match staking.params.bond_denom (ucosm in this setup)
+wasmd genesis gentx validator 100000000ucosm --chain-id chain-a --keyring-backend test
 
 # 6. Collect Gentxs (This moves the gentx into genesis.json)
 wasmd genesis collect-gentxs
