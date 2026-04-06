@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  chain-a:
+    image: cosmwasm/wasmd:v0.45.0 # Stable release for CosmWasm local testing
+    container_name: chain-a
+    ports:
+      - "26657:26657" # RPC
+      - "1317:1317" # REST API
+      - "9090:9090" # gRPC
+    volumes:
+      - ./networks/chain-a:/root/.wasmd
+      - ./networks/scripts:/scripts
+    # We override the entrypoint to run our bootstrap script before starting the node
+    entrypoint: /bin/sh -c
+    command: >
+      "/scripts/init-chain-a.sh && wasmd start --rpc.laddr tcp://0.0.0.0:26657 --grpc.address 0.0.0.0:9090 --api.address tcp://0.0.0.0:1317 --api.enable true --minimum-gas-prices 0.025ucosm"
+
+  chain-b:
+    image: cosmwasm/wasmd:v0.45.0
+    container_name: chain-b
+    ports:
+      - "26659:26657" # We map local 26659 to container's 26657 for Chain B
+      - "1318:1317"
+      - "9092:9090"
+    volumes:
+      - ./networks/chain-b:/root/.wasmd
+      - ./networks/scripts:/scripts
+    entrypoint: /bin/sh -c
+    command: >
+      "/scripts/init-chain-b.sh && wasmd start --rpc.laddr tcp://0.0.0.0:26657 --grpc.address 0.0.0.0:9090 --api.address tcp://0.0.0.0:1317 --api.enable true --minimum-gas-prices 0.025ucosm"
+
+  relayer:
+    image: informalsystems/hermes:1.10.3 # Reliable Rust-based IBC relayer version
+    container_name: relayer
+    depends_on:
+      - chain-a
+      - chain-b
+    volumes:
+      - ./networks/relayer:/root/.hermes
+    # The relayer will just sleep initially until we manually create the IBC channel
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: [ "sleep infinity" ]

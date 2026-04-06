@@ -1,0 +1,4 @@
+# Backend local runtime database files
+ibc_monitor.db
+ibc_monitor.db-shm
+ibc_monitor.db-wal

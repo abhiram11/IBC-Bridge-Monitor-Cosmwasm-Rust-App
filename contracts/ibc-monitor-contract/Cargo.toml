@@ -1,0 +1,40 @@
+[package]
+name = "ibc-monitor-contract"
+version = "0.1.0"
+authors = ["Antigravity"]
+edition = "2021"
+
+# CosmWasm contracts must be compiled as dynamic system libraries (cdylib)
+# to be deployed to the blockchain as WebAssembly (.wasm) files.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# For more quicker tests, cargo test --lib
+# for more explicit tests, cargo test --features=backtraces
+backtraces = ["cosmwasm-std/backtraces"]
+# use library feature to disable all instantiate/execute exports
+library = []
+
+[dependencies]
+# The core standard library for writing CosmWasm contracts.
+# It provides types like Env, MessageInfo, and functions to interact with the blockchain.
+cosmwasm-std = { version = "1.5.0", features = ["ibc3"] }
+
+# A powerful abstraction layer over cosmwasm-std's raw storage.
+# Allows us to easily save complex Rust structs to the blockchain's key-value store.
+cw-storage-plus = "1.1.0"
+
+# Used to define custom Error enums, which makes error handling much cleaner in Rust.
+thiserror = "1.0.49"
+
+# Serde is used for serializing and deserializing Rust structs to/from JSON.
+# CosmWasm communicates by passing JSON messages back and forth.
+serde = { version = "1.0.189", default-features = false, features = ["derive"] }
+
+# Used to generate JSON schemas from our Rust structs so frontends know how to talk to us.
+schemars = "0.8.15"
+
+[dev-dependencies]
+# Multi-test is the standard way to run mock blockchain tests locally in Rust.
+cw-multi-test = "0.17.0"
